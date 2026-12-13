@@ -401,6 +401,8 @@
   /* Prayer tracker garden under the prayer list */
   .garden-widget {
     display: flex;
+    flex: none;
+    box-sizing: border-box;
     align-items: center;
     gap: 12px;
     width: 100%;

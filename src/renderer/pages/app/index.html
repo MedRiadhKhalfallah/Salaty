@@ -149,26 +149,26 @@
 
       <div class="prayer-times" id="prayerTimes">
         <div class="prayer-list" id="prayerList"></div>
-      </div>
 
-      <!-- Prayer tracker garden: the tree grows with the prayers marked (hidden when tracking is off) -->
-      <button type="button" class="garden-widget" id="gardenWidget" hidden>
-        <span
-          class="garden-widget-tree"
-          id="gardenTree"
-          aria-hidden="true"
-        ></span>
-        <span class="garden-widget-body">
-          <span class="garden-widget-top">
-            <strong id="gardenTitle"></strong>
-            <span id="gardenStreak"></span>
-          </span>
-          <span class="garden-widget-bar" aria-hidden="true"
-            ><span id="gardenBar"></span
+        <!-- Prayer tracker garden: the tree grows with the prayers marked (hidden when tracking is off) -->
+        <button type="button" class="garden-widget" id="gardenWidget" hidden>
+          <span
+            class="garden-widget-tree"
+            id="gardenTree"
+            aria-hidden="true"
           ></span>
-          <small id="gardenLevel"></small>
-        </span>
-      </button>
+          <span class="garden-widget-body">
+            <span class="garden-widget-top">
+              <strong id="gardenTitle"></strong>
+              <span id="gardenStreak"></span>
+            </span>
+            <span class="garden-widget-bar" aria-hidden="true"
+              ><span id="gardenBar"></span
+            ></span>
+            <small id="gardenLevel"></small>
+          </span>
+        </button>
+      </div>
 
       <!-- A new version: available, downloading, ready, failed (components/update-dialog.js) -->
       <dialog
