@@ -63,6 +63,9 @@ let settingsData = {
   popupStyle: "full", // the popups' size: "full" or "compact" (smaller text, no divider)
   popupPosition: "bottom", // the screen corner of the popups: "bottom" or "top" (right side)
   analyticsEnabled: false, // opt-in, see PRIVACY.md
+  prayerTrackingEnabled: true, // the prayer tracker page and the "Going to pray" timer after the adhan
+  athkarReadCount: 0, // athkar popups the user ticked "I have read this dhikr" on (kept by main only)
+  showAthkarReadCounter: true, // that counter on the home page
 };
 
 function getSettingsPath() {
@@ -272,6 +275,14 @@ function savePlayerPosition(x, y) {
   saveSoon();
 }
 
+// Pages cannot set the count (not in the validated settings): only this adds to it.
+function incrementAthkarReadCount() {
+  settingsData.athkarReadCount =
+    (Number(settingsData.athkarReadCount) || 0) + 1;
+  save();
+  return settingsData.athkarReadCount;
+}
+
 function setTravelMode(enabled) {
   settingsData.travelMode = enabled;
   save();
@@ -347,6 +358,7 @@ module.exports = {
   savePosition,
   savePlayerPosition,
   saveWidgetPosition,
+  incrementAthkarReadCount,
   setTravelMode,
   syncOpenAtLogin,
   getLocations,

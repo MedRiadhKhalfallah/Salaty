@@ -5,6 +5,7 @@
 // Hijri date, and how far Ramadan is.
 const { ipcRenderer } = require("electron");
 const { byId } = require("../../core/dom");
+const { state } = require("../../core/store");
 const { openFeedbackDialog } = require("../../components/feedback-dialog");
 const { showHints } = require("./hints");
 
@@ -34,6 +35,9 @@ function openCard(card) {
 
 function initFeaturesPage() {
   const content = byId("featuresContent", HTMLElement);
+  // Settings → Notifications → Prayer tracker is off: no tracker card
+  if (state.settings.prayerTrackingEnabled === false)
+    content.querySelector('[data-feature="tracker"]')?.remove();
   content.addEventListener("click", (e) =>
     openCard(/** @type {Element} */ (e.target).closest(".feature-card")),
   );

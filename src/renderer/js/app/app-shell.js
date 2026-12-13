@@ -16,6 +16,7 @@ const { setupMiniPlayer } = require("../components/mini-player");
 const { renderPageHeaders } = require("../components/page-header");
 const { guardTitleBars } = require("../components/title-bar-guard");
 const { initAdhanPlayer } = require("../components/adhan-player");
+const { initGoingToPray } = require("../components/going-to-pray");
 const analytics = require("../services/analytics");
 
 const revealPage = () => document.body.classList.remove("page-loading");
@@ -109,6 +110,7 @@ async function startPage({
     applyTranslations();
 
     initAdhanPlayer();
+    initGoingToPray();
 
     renderPageHeaders();
     guardTitleBars();

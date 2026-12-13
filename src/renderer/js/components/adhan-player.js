@@ -6,6 +6,7 @@ const { t } = require("../core/i18n");
 const { state } = require("../core/store");
 const { html, setHtml } = require("../utils/html");
 const { playBeforeAdhan, playAfterAdhan, stopVoice } = require("./adhan-voice");
+const { offer, START_EVENT } = require("./going-to-pray");
 
 /** @type {HTMLAudioElement | null} */
 let adhanAudio = null;
@@ -24,7 +25,8 @@ function _prayerName(prayer) {
 function initAdhanPlayer() {
   _injectOverlay();
   _registerIpcListeners();
-
+  // "Going to pray" was pressed: the adhan stops
+  window.addEventListener(START_EVENT, () => _stopAdhan(true));
   ipcRenderer
     .invoke("get-adhan-state")
     .then(({ isPlaying, session }) => {
@@ -145,6 +147,7 @@ async function _playAdhan(prayer, mode, seekSec = 0, afterHadith = false) {
 
   _showOverlay(true);
   stopVoice();
+  if (seekSec === 0) offer(prayer.key); // not when the page was reloaded during the adhan
 
   if (mode === "silent") {
     return;

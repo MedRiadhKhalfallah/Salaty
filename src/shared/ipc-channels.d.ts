@@ -45,6 +45,7 @@ export type InvokeChannel =
   | "gregorian-to-hijri"
   | "hijri-to-gregorian"
   | "get-prayer-widget-state"
+  | "increment-athkar-read-count"
   | "get-settings"
   | "get-update-mode"
   | "go-back"
@@ -91,6 +92,7 @@ export type SendChannel =
 /** main -> renderer (webContents.send / ipcRenderer.on) */
 export type ReceiveChannel =
   | "apply-theme"
+  | "athkar-read-count-updated"
   | "connection-lost"
   | "connection-restored"
   | "download-progress"

@@ -42,6 +42,9 @@ function initAthkarAlerts() {
     state.settings.athkarAlertInterval = isNaN(v) || v < 1 ? 30 : v;
     scheduleAutoSave();
   });
+
+  _bindSwitch("athkarReadCounterToggle", "showAthkarReadCounter", true);
+  _bindSwitch("prayerTrackingToggle", "prayerTrackingEnabled", true);
 }
 
 function initPreAdhanNotification() {
@@ -99,7 +102,7 @@ function initPreAdhanNotification() {
 /**
  * A plain on/off setting.
  * @param {string} id
- * @param {"preAdhanVoiceEnabled" | "preAdhanHadithEnabled" | "afterAdhanHadithEnabled"} key
+ * @param {"preAdhanVoiceEnabled" | "preAdhanHadithEnabled" | "afterAdhanHadithEnabled" | "showAthkarReadCounter" | "prayerTrackingEnabled"} key
  * @param {boolean} [onByDefault] its value before the user ever changed it
  */
 function _bindSwitch(id, key, onByDefault = false) {

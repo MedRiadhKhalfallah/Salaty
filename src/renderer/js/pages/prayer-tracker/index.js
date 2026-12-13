@@ -118,6 +118,11 @@ function bindControls() {
 }
 
 async function initPrayerTracker() {
+  // turned off in Settings: back to the Features page
+  if (state.settings.prayerTrackingEnabled === false) {
+    ipcRenderer.invoke("navigate-to", "features");
+    return;
+  }
   view.firstDay = firstDayOfWeek(state.settings);
   view.todayIso = fmt.todayIso();
   view.selectedIso = view.todayIso;

@@ -75,6 +75,7 @@ function _fireAlert(settings) {
       icon: "fa-moon",
       theme: settings.theme || "navy",
       content: item.content,
+      markRead: true, // the popup offers "I have read this dhikr" (the home page counter)
       // the dua stays Arabic; only the popup title follows the app language
       title: `Salaty Time · ${t("athkarAlertTitle", settings.language)}`,
     },

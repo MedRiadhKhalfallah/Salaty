@@ -119,6 +119,9 @@ function registerIpcHandlers({ getMainWindow }) {
       sendToMain("time-format-changed", timeFormat);
       popupHandlers.resizeWidget("time-format-changed", timeFormat);
     },
+    // an athkar popup was marked as read: the home page shows the new total
+    onAthkarReadCountChange: (count) =>
+      sendToMain("athkar-read-count-updated", count),
     // the open widget loads its page again: new texts, and right-to-left for Arabic.
     // "#unpinned" keeps the pin button as the user left it.
     onLanguageChange: () => {

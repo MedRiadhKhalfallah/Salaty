@@ -43,5 +43,13 @@
   "tooltipNextWeek": "Semaine suivante",
   "trackerAt": "à {time}",
   "trackerDayCount": "{done} sur {total} accomplies",
-  "trackerBackToday": "Revenir à aujourd’hui"
+  "trackerBackToday": "Revenir à aujourd’hui",
+  "goingToPray": "Je vais prier",
+  "prayerTimerStatus": "En prière…",
+  "prayerTimerHint": "Bougez la souris ou appuyez sur une touche à votre retour",
+  "taqabbalAllah": "Taqabbal Allah",
+  "prayerTimerDuration": "Durée : {time}",
+  "prayerTimerAccepted": "MashaAllah, qu’Allah accepte ta prière 🤲",
+  "prayerTimerMarked": "Marquée à l’heure dans votre suivi des prières",
+  "prayerTimerDone": "Alhamdulillah ✓"
 }

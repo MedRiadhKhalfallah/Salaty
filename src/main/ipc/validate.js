@@ -144,6 +144,8 @@ const SETTINGS_SCHEMA = {
   travelMode: bool,
   openAtLogin: bool,
   analyticsEnabled: bool,
+  prayerTrackingEnabled: bool,
+  showAthkarReadCounter: bool,
   athkarAlertEnabled: bool,
   athkarAlertInterval: (v) => int(v, 1, 1440),
   preAdhanNotificationEnabled: bool,

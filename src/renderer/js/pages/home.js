@@ -52,10 +52,24 @@ function initPrayerWidgetButton() {
   });
 }
 
+// "I have read this dhikr" total (the athkar popups), unless Settings turned it off
+function initAthkarReadCounter() {
+  const box = document.getElementById("athkarReadCounter");
+  const value = document.getElementById("athkarReadCount");
+  if (!box || !value) return;
+  box.hidden = state.settings.showAthkarReadCounter === false;
+  value.textContent = String(state.settings.athkarReadCount || 0);
+  ipcRenderer.removeAllListeners("athkar-read-count-updated");
+  ipcRenderer.on("athkar-read-count-updated", (_e, count) => {
+    value.textContent = String(Number(count) || 0);
+  });
+}
+
 async function initHomePage() {
   initOfflineBanner();
   initLocationSwitcher();
   initUpdateDialog();
+  initAthkarReadCounter();
   setupConnectionRecovery(loadPrayerTimes, "Home");
 
   const navigateTo = (page) => {

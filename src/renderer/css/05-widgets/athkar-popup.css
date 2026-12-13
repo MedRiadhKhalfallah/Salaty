@@ -179,6 +179,56 @@ body {
   opacity: 0.85;
 }
 
+/* "I have read this dhikr" – athkar alerts only */
+.popup-read-check {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: var(--text-secondary, #e0e0e0);
+  cursor: pointer;
+  user-select: none;
+}
+
+.popup-read-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.popup-read-check-box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--accent-color, #4a90e2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 11px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.popup-read-check input:checked + .popup-read-check-box {
+  background: var(--accent-color, #4a90e2);
+  color: var(--text-primary, #fff);
+}
+
+.popup-read-check input:focus-visible + .popup-read-check-box {
+  outline: 2px solid var(--accent-color, #4a90e2);
+  outline-offset: 2px;
+}
+
+.popup-read-check input:disabled + .popup-read-check-box {
+  opacity: 0.7;
+}
+
 /* Settings → Notifications → Style: Compact. Same parts, less space: no divider, smaller text */
 .compact .popup-card {
   padding: 10px 12px 8px;

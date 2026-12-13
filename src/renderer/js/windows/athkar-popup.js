@@ -46,12 +46,16 @@ const titleEl = byId("popupTitle", HTMLElement);
 const iconEl = document.querySelector(".popup-icon i");
 const openAppBtn = document.getElementById("openAppBtn");
 const progressBar = document.getElementById("progressBar");
+const readCheckContainer = document.getElementById("readCheckContainer");
+const readCheckbox = byId("readCheckbox", HTMLInputElement);
 
 loadSettings()
   .then(() => {
     const openAppLabel = document.getElementById("openAppLabel");
     if (openAppLabel && !openAppLabel.dataset.custom)
       openAppLabel.textContent = t("openApp");
+    const readCheckLabel = document.getElementById("readCheckLabel");
+    if (readCheckLabel) readCheckLabel.textContent = t("athkarReadCheckbox");
   })
   .finally(initTooltipSystem);
 
@@ -63,7 +67,17 @@ function closePopup() {
 }
 
 ipcRenderer.once("init-themed-popup", (_event, data) => {
-  const { theme, content, title, icon, type, button, duration, style } = data;
+  const {
+    theme,
+    content,
+    title,
+    icon,
+    type,
+    button,
+    duration,
+    style,
+    markRead,
+  } = data;
 
   setThemeClass([app], theme);
   app.classList.toggle("compact", style === "compact"); // Settings → Notifications
@@ -95,6 +109,18 @@ ipcRenderer.once("init-themed-popup", (_event, data) => {
     openAppBtn.addEventListener("click", () => {
       ipcRenderer.send("open-update-dialog");
       closePopup();
+    });
+  }
+
+  // a periodic athkar alert: "I have read this dhikr" adds one to the home page counter
+  if (markRead === true && readCheckContainer && readCheckbox) {
+    readCheckContainer.classList.remove("hidden");
+    readCheckbox.addEventListener("change", () => {
+      if (!readCheckbox.checked) return;
+      readCheckbox.disabled = true; // one tick, one count
+      ipcRenderer
+        .invoke("increment-athkar-read-count")
+        .catch((err) => console.error("Counting the read dhikr failed:", err));
     });
   }
 

@@ -18,6 +18,7 @@ let registered = false;
  * @param {Function} [callbacks.onAnalyticsChange] (enabled)
  * @param {Function} [callbacks.onExtraTimesChange] (extraTimes)
  * @param {Function} [callbacks.onTimeFormatChange] (timeFormat)
+ * @param {Function} [callbacks.onAthkarReadCountChange] (count)
  */
 function registerSettingsHandlers({
   onLocationChange,
@@ -28,6 +29,7 @@ function registerSettingsHandlers({
   onAnalyticsChange,
   onExtraTimesChange,
   onTimeFormatChange,
+  onAthkarReadCountChange,
 }) {
   if (registered) return;
   registered = true;
@@ -49,6 +51,13 @@ function registerSettingsHandlers({
     if (changed.analytics)
       onAnalyticsChange?.(settings.analyticsEnabled === true);
     return settings;
+  });
+
+  // "I have read this dhikr" ticked in an athkar popup: the home page shows the new total
+  secureIpc.handle("increment-athkar-read-count", () => {
+    const count = store.incrementAthkarReadCount();
+    onAthkarReadCountChange?.(count);
+    return count;
   });
 
   secureIpc.handle("get-locations", () => store.getLocations());

@@ -43,5 +43,13 @@
   "tooltipNextWeek": "الأسبوع التالي",
   "trackerAt": "عند {time}",
   "trackerDayCount": "صُلِّيت {done} من {total}",
-  "trackerBackToday": "العودة إلى اليوم"
+  "trackerBackToday": "العودة إلى اليوم",
+  "goingToPray": "ذاهب للصلاة",
+  "prayerTimerStatus": "في الصلاة…",
+  "prayerTimerHint": "حرّك الفأرة أو اضغط على مفتاح عند عودتك",
+  "taqabbalAllah": "تقبّل الله",
+  "prayerTimerDuration": "المدة: {time}",
+  "prayerTimerAccepted": "ماشاء الله، تقبّل الله صلاتك 🤲",
+  "prayerTimerMarked": "تم تسجيلها في وقتها في متتبع الصلاة",
+  "prayerTimerDone": "الحمد لله ✓"
 }

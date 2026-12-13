@@ -1,0 +1,97 @@
+/* =============================================================================
+   GOING TO PRAY  —  global, injected into every page by going-to-pray.js
+   The chip shows with the adhan; the overlay covers the app while the user prays.
+   ============================================================================= */
+
+.going-to-pray-chip {
+  position: fixed;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  z-index: var(--z-adhan-overlay);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--accent-color, #4a90e2);
+  border-radius: 999px;
+  background: var(--bg-primary, #0a1128);
+  color: var(--accent-color, #4a90e2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px var(--black-a30);
+  transition:
+    transform 0.15s,
+    background 0.2s;
+}
+
+.going-to-pray-chip:hover {
+  transform: translateY(-1px);
+  background: var(--bg-surface, #141c3a);
+}
+
+/* above the adhan bar while it is showing */
+body:has(.adhan-player-overlay--visible) .going-to-pray-chip {
+  bottom: 96px;
+}
+
+.going-to-pray-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-adhan-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black-a45);
+  backdrop-filter: blur(14px);
+}
+
+.going-to-pray-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 360px;
+  padding: 32px 36px;
+  border-radius: 22px;
+  border: 1.5px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: var(--bg-primary, #0a1128);
+  color: var(--text-primary, #fff);
+  text-align: center;
+  box-shadow: 0 12px 40px var(--black-a45);
+}
+
+.going-to-pray-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.going-to-pray-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.going-to-pray-clock {
+  font-size: 40px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-color, #4a90e2);
+}
+
+.going-to-pray-hint {
+  font-size: 13px;
+  color: var(--text-secondary, #e0e0e0);
+  opacity: 0.85;
+}
+
+.going-to-pray-done {
+  margin-top: 8px;
+  padding: 9px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent-color, #4a90e2);
+  color: var(--text-primary, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
