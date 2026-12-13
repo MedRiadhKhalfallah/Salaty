@@ -13,6 +13,7 @@ const fmt = require("../../core/date-format");
 const { html, setHtml } = require("../../utils/html");
 const { PRAYERS, view } = require("./state");
 const { dayOf } = require("./storage");
+const progress = require("../../core/prayer-progress");
 
 const RING = 2 * Math.PI * 26; // circumference of the ring (r = 26)
 
@@ -93,7 +94,39 @@ function card(prayer, iso, excused, mark) {
           </button>`
         : ""
     }
+    ${mark && !excused ? extras(prayer, iso) : ""}
   </li>`;
+}
+
+/** Group, mosque and how the prayer went. @param {string} prayer @param {string} iso */
+function extras(prayer, iso) {
+  const now = progress.extrasOf(iso, prayer);
+  return html`<div class="pt-extras">
+    ${progress.BONUSES.map(
+      (b) =>
+        html`<button
+          type="button"
+          class="pt-chip"
+          data-bonus="${b}"
+          aria-pressed="${now.bonuses.includes(b)}"
+        >
+          ${t(b === "group" ? "trackerGroup" : "trackerMosque")}
+        </button>`,
+    )}
+    ${progress.JOURNALS.map(
+      (j) =>
+        html`<button
+          type="button"
+          class="pt-chip pt-chip-journal"
+          data-journal="${j}"
+          aria-pressed="${now.journal === j}"
+          aria-label="${t(`trackerJournal_${j}`)}"
+          title="${t(`trackerJournal_${j}`)}"
+        >
+          ${j === "focused" ? "😊" : j === "average" ? "😐" : "😟"}
+        </button>`,
+    )}
+  </div>`;
 }
 
 function renderDay() {

@@ -23,7 +23,50 @@
           </h1>
         </header>
 
-        <main class="pt-layout">
+        <section class="pt-level" id="ptLevel" aria-live="polite"></section>
+
+        <nav class="pt-tabs" role="tablist" id="ptTabs">
+          <button
+            type="button"
+            role="tab"
+            data-tab="today"
+            aria-selected="true"
+            data-i18n="trackerTabToday"
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="stats"
+            aria-selected="false"
+            data-i18n="trackerTabStats"
+          >
+            Statistics
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="garden"
+            aria-selected="false"
+            data-i18n="trackerTabGarden"
+          >
+            Garden
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="badges"
+            aria-selected="false"
+            data-i18n="trackerTabBadges"
+          >
+            Badges
+          </button>
+        </nav>
+
+        <div class="pt-tab-panel" id="ptTabPanel" hidden></div>
+
+        <main class="pt-layout" id="ptToday">
           <!-- The selected day: a ring "2 of 5", then a card per prayer -->
           <section class="pt-main" id="ptMain" aria-labelledby="ptDayTitle">
             <div class="pt-head">

@@ -20,6 +20,8 @@ const { initUpdateDialog } = require("../components/update-dialog");
 const { setupConnectionRecovery } = require("../services/connection-recovery");
 const analytics = require("../services/analytics");
 const { byId } = require("../core/dom");
+const progress = require("../core/prayer-progress");
+const { t } = require("../core/i18n");
 
 /** @type {ReturnType<typeof setInterval> | null} */
 let _prayerTick = null;
@@ -65,11 +67,33 @@ function initAthkarReadCounter() {
   });
 }
 
+// The tracker's garden under the prayer list: a tree, the streak and the level. A click opens the tracker.
+function initGardenWidget() {
+  const box = document.getElementById("gardenWidget");
+  if (!box || state.settings.prayerTrackingEnabled === false) return;
+  const p = progress.compute();
+  byId("gardenTree", HTMLElement).textContent = progress.treeFor(
+    p.totalPrayers,
+  );
+  byId("gardenTitle", HTMLElement).textContent = t("trackerGardenTitle");
+  byId("gardenStreak", HTMLElement).textContent =
+    `🔥 ${t("trackerStreak").replace("{count}", String(p.currentStreak))}`;
+  byId("gardenBar", HTMLElement).style.width = `${p.totalPrayers % 100}%`;
+  byId("gardenLevel", HTMLElement).textContent =
+    `${t(`trackerLevel_${p.level.name}`)} · ${t("trackerPoints").replace("{points}", String(p.totalPoints))}`;
+  box.hidden = false;
+  box.addEventListener("click", () => {
+    analytics.navigation("home", "prayer-tracker");
+    ipcRenderer.invoke("navigate-to", "prayer-tracker");
+  });
+}
+
 async function initHomePage() {
   initOfflineBanner();
   initLocationSwitcher();
   initUpdateDialog();
   initAthkarReadCounter();
+  initGardenWidget();
   setupConnectionRecovery(loadPrayerTimes, "Home");
 
   const navigateTo = (page) => {

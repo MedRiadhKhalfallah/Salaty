@@ -24,11 +24,29 @@ const {
 const { renderDay, dateOf } = require("./day");
 const { renderWeek } = require("./week");
 const { renderStats } = require("./stats");
+const { renderBanner, renderTab } = require("./progress");
+const progress = require("../../core/prayer-progress");
+
+let tab = "today";
+
+function renderTabs() {
+  const today = tab === "today";
+  byId("ptToday", HTMLElement).hidden = !today;
+  byId("ptTabPanel", HTMLElement).hidden = today;
+  for (const b of document.querySelectorAll("#ptTabs [data-tab]"))
+    b.setAttribute(
+      "aria-selected",
+      String(/** @type {HTMLElement} */ (b).dataset.tab === tab),
+    );
+  if (!today) renderTab(tab);
+}
 
 function renderAll() {
   renderDay();
   renderWeek();
   renderStats();
+  renderBanner();
+  renderTabs();
 }
 
 /** @param {string} iso */
@@ -65,6 +83,12 @@ async function tick() {
 }
 
 function bindControls() {
+  byId("ptTabs", HTMLElement).addEventListener("click", (e) => {
+    const b = /** @type {Element} */ (e.target).closest("[data-tab]");
+    if (!(b instanceof HTMLElement)) return;
+    tab = String(b.dataset.tab);
+    renderTabs();
+  });
   byId("ptPrayers", HTMLElement).addEventListener("click", (e) => {
     const button = /** @type {Element} */ (e.target).closest("button");
     const item = button?.closest(".pt-item");
@@ -74,6 +98,22 @@ function bindControls() {
     )
       return;
     const prayer = String(item.dataset.prayer);
+    const extra = button.dataset.bonus ?? button.dataset.journal;
+    if (extra) {
+      const now = progress.extrasOf(view.selectedIso, prayer);
+      if (button.dataset.bonus) {
+        const bonuses = now.bonuses.includes(extra)
+          ? now.bonuses.filter((b) => b !== extra)
+          : [...now.bonuses, extra];
+        progress.setExtras(view.selectedIso, prayer, { bonuses });
+      } else {
+        progress.setExtras(view.selectedIso, prayer, {
+          journal: now.journal === extra ? null : extra,
+        });
+      }
+      renderAll();
+      return;
+    }
     const mark = markOf(view.selectedIso, prayer);
     const late = button.classList.contains("pt-late");
     // the card: prayed on time / not marked; the chip: late / on time
@@ -111,7 +151,7 @@ function bindControls() {
   );
   // marked in another window of the app
   window.addEventListener("storage", (e) => {
-    if (e.key !== STORAGE_KEY) return;
+    if (e.key !== STORAGE_KEY && e.key !== "prayerTrackerExtras") return;
     loadDays();
     renderAll();
   });

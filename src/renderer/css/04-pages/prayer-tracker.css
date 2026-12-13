@@ -150,8 +150,257 @@
 
   .pt-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
     gap: 8px;
+  }
+
+  .pt-extras {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pt-chip {
+    padding: 4px 12px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--text-primary);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .pt-chip[aria-pressed="true"] {
+    background: var(--white-a20);
+    border-color: var(--text-primary);
+  }
+
+  .pt-chip-journal {
+    padding: 4px 8px;
+  }
+
+  /* ── Level, tabs and the game tabs ────────────────────────────────────── */
+
+  .pt-level {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+    color: var(--text-primary);
+  }
+
+  .pt-level-emoji {
+    font-size: 32px;
+  }
+
+  .pt-level-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pt-level-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+  }
+
+  .pt-level-streak {
+    margin-inline-start: auto;
+  }
+
+  .pt-meter {
+    height: 8px;
+    background: var(--white-a12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .pt-meter-fill {
+    height: 100%;
+    background: var(--text-primary);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .pt-tabs {
+    display: flex;
+    gap: 6px;
+    -webkit-app-region: no-drag;
+  }
+
+  .pt-tabs button {
+    flex: 1;
+    padding: 8px 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .pt-tabs button[aria-selected="true"] {
+    background: var(--white-a20);
+    border-color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .pt-layout[hidden],
+  .pt-tab-panel[hidden] {
+    display: none;
+  }
+
+  .pt-tab-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden auto;
+    color: var(--text-primary);
+    -webkit-app-region: no-drag;
+  }
+
+  .pt-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+
+  .pt-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+  }
+
+  .pt-stat strong {
+    font-size: 22px;
+  }
+
+  .pt-stat span,
+  .pt-muted {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  .pt-cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .pt-cal-day {
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 12px;
+    background: var(--white-a12);
+  }
+
+  .pt-cal-day.is-full,
+  .pt-dot.is-full {
+    background: #2e9d57;
+  }
+
+  .pt-cal-day.is-some,
+  .pt-dot.is-some {
+    background: #c9a227;
+  }
+
+  .pt-cal-day.is-none,
+  .pt-dot.is-none {
+    background: #b23b3b;
+  }
+
+  .pt-cal-day.is-today {
+    outline: 2px solid var(--text-primary);
+  }
+
+  .pt-cal-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0 0;
+    font-size: 12px;
+  }
+
+  .pt-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-inline-end: 4px;
+    border-radius: 50%;
+  }
+
+  .pt-challenges {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pt-challenge {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .pt-garden-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 80px;
+    padding: 12px 0;
+    font-size: 36px;
+  }
+
+  .pt-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pt-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 8px;
+    text-align: center;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+    color: var(--text-primary);
+    font-size: 13px;
+    opacity: 0.5;
+  }
+
+  .pt-badge.is-on {
+    opacity: 1;
+    border-color: var(--text-primary);
+  }
+
+  .pt-badge-icon {
+    font-size: 30px;
   }
 
   .pt-prayer {
