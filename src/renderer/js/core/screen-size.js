@@ -186,13 +186,20 @@ class ScreenSizeManager {
     h += cards.offsetHeight;
 
     const prayerTimes = document.getElementById("prayerTimes");
+    // the tracker's garden under the list (when shown) is part of the page
+    const garden = document.getElementById("gardenWidget");
+    const gardenH =
+      garden && !garden.hidden
+        ? garden.offsetHeight +
+          (parseFloat(window.getComputedStyle(garden).marginTop) || 0)
+        : 0;
     if (prayerTimes) {
       const cs = window.getComputedStyle(prayerTimes);
       const padTop = parseFloat(cs.paddingTop) || 0;
       const padBottom = parseFloat(cs.paddingBottom) || 16;
-      h += padTop + prayerList.offsetHeight + padBottom;
+      h += padTop + prayerList.offsetHeight + gardenH + padBottom;
     } else {
-      h += prayerList.offsetHeight + 16;
+      h += prayerList.offsetHeight + gardenH + 16;
     }
 
     h += 4;
