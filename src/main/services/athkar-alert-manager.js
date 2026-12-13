@@ -50,10 +50,24 @@ function _check() {
   _fireAlert(settings);
 }
 
+const allAthkar = Object.values(adkarData).flat();
+/** shuffled queue so every athkar is shown once before any repeats */
+let athkarQueue = [];
+
+/** Fisher-Yates shuffle, returns a new array */
+function _shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function _fireAlert(settings) {
-  const tasbih = adkarData["تسابيح"];
-  if (!tasbih?.length) return;
-  const item = tasbih[Math.floor(Math.random() * tasbih.length)];
+  if (!allAthkar.length) return;
+  if (!athkarQueue.length) athkarQueue = _shuffle(allAthkar);
+  const item = athkarQueue.pop();
 
   const { showThemedPopup } = require("../ipc/handlers/popup-handlers");
   showThemedPopup(
